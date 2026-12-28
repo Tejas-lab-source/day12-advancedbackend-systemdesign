@@ -1,0 +1,107 @@
+/* Orange always means Pub/Sub. Blue always means Streams. */
+:root {
+  --bg: #f3f5f9;
+  --panel: #ffffff;
+  --border: #d3d9e4;
+  --text: #17202e;
+  --muted: #56617a;
+  --pubsub: #b45309;
+  --stream: #1d5fc4;
+  --good: #14783c;
+  --bad: #c02626;
+  --warn: #96600a;
+  --info: #3b82c4;
+}
+:root[data-theme="dark"] {
+  --bg: #0e131c;
+  --panel: #182030;
+  --border: #303c52;
+  --text: #eef2f9;
+  --muted: #a3afc5;
+  --pubsub: #fba94c;
+  --stream: #76b0ff;
+  --good: #58d68d;
+  --bad: #ff8080;
+  --warn: #f5c04e;
+  --info: #7cc0f5;
+}
+
+* { box-sizing: border-box; margin: 0; }
+/* The text grows with the window, so it stays readable in a 1080p recording. */
+html { font-size: clamp(14px, 0.98vw, 24px); }
+body { background: var(--bg); color: var(--text); font-family: system-ui, "Segoe UI", sans-serif; line-height: 1.35; }
+main { padding: 0.8rem 1.2rem; display: grid; gap: 0.7rem; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.15rem; }
+.muted { color: var(--muted); font-weight: 400; font-size: 1rem; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.warn { color: var(--warn); }
+.status { font-weight: 700; }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+
+button {
+  font: inherit; font-weight: 600; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.35rem 0.8rem; cursor: pointer;
+}
+button:hover { border-color: var(--text); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--text); color: var(--panel); }
+.bridge { border-width: 2px; }
+.bridge.on { color: var(--good); border-color: var(--good); }
+.bridge.off { color: var(--bad); border-color: var(--bad); }
+
+.top, .panel > header { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.top h1 { margin-right: auto; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.7rem 1rem; }
+.panel > header button:first-of-type { margin-left: auto; }
+.tag {
+  border: 1px solid currentColor; color: var(--stream); border-radius: 1rem;
+  padding: 0 0.6rem; margin-left: 0.5rem; font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+}
+
+.demo { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.caption { font-size: 1.3rem; font-weight: 600; flex: 1 1 30rem; }
+
+.browsers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.browser.offline { border-color: var(--bad); border-style: dashed; }
+.toast-slot { height: 2.6rem; margin: 0.5rem 0; }
+.toast {
+  height: 100%; padding: 0.5rem 1rem; border-radius: 0.5rem; border-left: 0.5rem solid var(--pubsub);
+  background: var(--bg); font-size: 1.15rem; animation: pop 4s forwards;
+}
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(-0.8rem); }
+  6%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+.lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.lane { border-top: 0.3rem solid; padding-top: 0.4rem; min-width: 0; }
+.lane.pubsub { border-color: var(--pubsub); }
+.lane.stream { border-color: var(--stream); }
+.lane.pubsub h3, .lane.pubsub .big { color: var(--pubsub); }
+.lane.stream h3, .lane.stream .big { color: var(--stream); }
+.score { display: flex; align-items: baseline; gap: 0.8rem; }
+.big { font-size: 2.7rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+/* The short delay hides the few milliseconds between "sent" and "received". */
+.verdict { font-size: 1.3rem; font-weight: 700; transition: color 0.1s 0.3s; }
+.lane ul { list-style: none; padding: 0; height: 8.4rem; overflow: hidden; }
+.lane li { font-size: 1.08rem; height: 1.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.5rem; background: var(--info); }
+.dot.warning { background: var(--warn); }
+.dot.critical { background: var(--bad); }
+
+.bottom { display: grid; grid-template-columns: 1fr 1fr 2.3fr; gap: 0.8rem; }
+.worker p { font-size: 1.05rem; }
+.worker.dead { border-color: var(--bad); border-style: dashed; }
+.bar { height: 0.6rem; border-radius: 0.3rem; background: var(--border); overflow: hidden; margin: 0.4rem 0; }
+.bar div { height: 100%; background: var(--warn); transition: width 0.5s linear; }
+table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; font-size: 1.05rem; }
+th { text-align: left; color: var(--muted); font-weight: 600; }
+th, td { padding: 0.22rem 0.5rem 0.22rem 0; border-bottom: 1px solid var(--border); white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .browsers, .bottom { grid-template-columns: 1fr; }
+  .activity { overflow-x: auto; }
+}
