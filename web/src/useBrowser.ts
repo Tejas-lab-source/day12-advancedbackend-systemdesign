@@ -57,7 +57,12 @@ export function useBrowser(server: ServerName) {
 
   const connect = useCallback(() => setWanted(true), []);
   const disconnect = useCallback(() => setWanted(false), []);
-  return { server, connected, wanted, popups, activity, hasGap, connect, disconnect };
+  // Clears only the numbers on the page. The cursor stays, so no alert is skipped.
+  const clearCounters = useCallback(() => {
+    setPopups([]);
+    setActivity([]);
+  }, []);
+  return { server, connected, wanted, popups, activity, hasGap, connect, disconnect, clearCounters };
 }
 
 export type Browser = ReturnType<typeof useBrowser>;

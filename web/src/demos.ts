@@ -5,7 +5,8 @@ import type { Browser } from "./useBrowser.ts";
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 type Say = (text: string) => void;
 
-export async function offlineDemo(browserB: Browser, onSent: (alert: Alert) => void, say: Say) {
+export async function offlineDemo(browserB: Browser, clearCounters: () => void, onSent: (alert: Alert) => void, say: Say) {
+  clearCounters(); // start from 0, so the result is easy to read
   say("Browser B goes offline.");
   browserB.disconnect();
   await sleep(2000);

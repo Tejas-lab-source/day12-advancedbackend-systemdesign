@@ -22,6 +22,11 @@ export function App() {
     ...[browserA, browserB].flatMap((b) => [b.popups.map((a) => a.id), b.activity.map((a) => a.id)]),
   );
   const onSent = (alert: Alert) => setSentIds((ids) => [...ids, alert.id]);
+  function clearCounters() {
+    setSentIds([]);
+    browserA.clearCounters();
+    browserB.clearCounters();
+  }
   const showError = (error: Error) => setCaption(`Problem: ${error.message}`);
   const send = (server: ServerName) => sendAlert(server).then(onSent).catch(showError);
 
@@ -53,7 +58,7 @@ export function App() {
       </header>
 
       <section className="panel demo">
-        <button className="primary" disabled={demoRunning} onClick={() => run(() => offlineDemo(browserB, onSent, setCaption))}>
+        <button className="primary" disabled={demoRunning} onClick={() => run(() => offlineDemo(browserB, clearCounters, onSent, setCaption))}>
           Demo 1: Browser B goes offline
         </button>
         <button className="primary" disabled={demoRunning} onClick={() => run(() => crashDemo(onSent, setCaption))}>
