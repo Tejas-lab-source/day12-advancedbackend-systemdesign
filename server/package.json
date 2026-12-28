@@ -1,0 +1,25 @@
+{
+  "name": "day12-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server-main.ts",
+    "workers": "node src/supervisor-main.ts",
+    "typecheck": "tsc",
+    "test": "node --test --test-reporter=spec \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "redis": "6.4.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "@types/ws": "8.18.2",
+    "typescript": "7.1.2"
+  }
+}
