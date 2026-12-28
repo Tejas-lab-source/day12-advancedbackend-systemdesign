@@ -20,7 +20,6 @@ All alerts are simulated.
 ```mermaid
 flowchart LR
   BA["Browser A"] <-- WebSocket --> SA["server-a :4001"]
-  BB["Browser B"] <-- WebSocket --> SB["server-b :4002"]
 
   subgraph Redis
     PS(["Pub/Sub channel<br/>alerts:live<br/>keeps nothing"])
@@ -36,6 +35,7 @@ flowchart LR
   SB -- "XADD" --> ST
   ST -- "XREAD / XRANGE" --> SA
   ST -- "XREAD / XRANGE" --> SB
+  SB["server-b :4002"] <-- WebSocket --> BB["Browser B"]
 
   ST -- "consumer group<br/>activity-workers" --> W1["worker-1"]
   ST --> W2["worker-2"]
